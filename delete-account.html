@@ -64,13 +64,15 @@
 <li>Scroll to <strong>Delete Account</strong>.</li>
 <li>Read the confirmation carefully, then confirm.</li>
 </ol>
-<p>Your account is deleted immediately.</p>
+<p>Your account is deleted immediately, unless you have money in your wallet. In that case the money is sent to your linked bank account first, and your account is deleted as soon as the transfer arrives (see the wallet rules below).</p>
 <h2>Option 2 — Ask us to delete it</h2>
 <p>Email <strong><a href="mailto:support@orderchaw.com">support@orderchaw.com</a></strong> from the email address registered to your account, with the subject line <strong>"Delete my account"</strong>.</p>
 <p>We will verify that the request comes from the account holder and complete the deletion within <strong>30 days</strong>, usually much sooner. We will email you to confirm when it is done.</p>
 <h2>Before you delete — please read this</h2>
 <p>Deletion is <strong>permanent and cannot be undone.</strong></p>
+<!-- GIN-243 DRAFT (8 Dec 2026): not published until Matthew approves the legal text (GIN-244 Part B). -->
 <h3>Wallet balance rules</h3>
+<p>Money in your OrderChaw wallet is yours. When you delete your account, we send it to you first.</p>
 <table>
 <thead>
 <tr>
@@ -80,15 +82,22 @@
 </thead>
 <tbody>
 <tr>
-<td>Under ₦1,000</td>
-<td>The remaining balance is <strong>forfeited</strong> when you delete your account.</td>
+<td>₦0</td>
+<td>Your account is deleted immediately.</td>
 </tr>
 <tr>
-<td>₦1,000 or more</td>
-<td>Deletion is <strong>blocked.</strong> Spend the balance down below ₦1,000 first, or contact support.</td>
+<td>More than the bank transfer fee</td>
+<td>The balance is <strong>sent to your linked bank account</strong>, minus the bank transfer fee (₦10 up to ₦5,000, ₦25 up to ₦50,000, ₦50 above that). Your account is deleted as soon as the transfer arrives. If you have not linked a bank account, the app asks you to link one first.</td>
+</tr>
+<tr>
+<td>Equal to or less than the transfer fee</td>
+<td>The amount is too small to send to a bank. The app asks you to confirm that you <strong>give it up</strong> before your account is deleted.</td>
 </tr>
 </tbody>
 </table>
+<p>If the transfer to your bank fails, the money is returned to your wallet, your account is <strong>not</strong> deleted, and the app tells you so you can check your bank details and try again.</p>
+<h3>Refunds and transfers in progress</h3>
+<p>Deletion is blocked while a refund is still being processed or a transfer to your bank is still on its way. You can delete as soon as it has completed.</p>
 <h3>Active orders</h3>
 <p>If you have any <strong>order in progress</strong>, deletion is blocked until that order is completed or cancelled. This protects both you and the restaurant or rider fulfilling your order.</p>
 <h2>What is deleted</h2>
@@ -97,18 +106,19 @@
 <li>Your name, email address and phone number</li>
 <li>Your profile photo</li>
 <li>Your saved delivery addresses and location data</li>
-<li>Your order history</li>
+<li>Your linked bank account details and saved cards (the matching payment recipient at Paystack is deactivated)</li>
 <li>Your in-app chat messages</li>
 <li>Your push notification tokens and device identifiers</li>
 </ul>
 <h2>What is retained, and why</h2>
 <p>For financial record-keeping and to meet our legal obligations, we retain only:</p>
 <ul>
-<li>Your <strong>user ID</strong></li>
-<li>Your <strong>email address</strong></li>
-<li>Your <strong>final wallet balance</strong> at the time of deletion</li>
+<li>Your <strong>user ID</strong> and <strong>email address</strong>, with the date of deletion</li>
+<li>Your <strong>final wallet balance</strong> at the time of deletion, and whether a small balance was given up</li>
+<li>Your <strong>past orders, with your name, phone number, delivery address and location removed</strong>. Restaurants and riders need these orders for their own records</li>
+<li><strong>Payment records</strong>: wallet transactions, refunds and transfers, without your name</li>
 </ul>
-<p>Nothing else is kept. This minimal record exists solely so that financial transactions can be reconciled and audited, and it is not used for marketing, profiling or any other purpose.</p>
+<p>Nothing else is kept. These records exist solely so that financial transactions can be reconciled and audited, and they are not used for marketing, profiling or any other purpose.</p>
 <h2 id="restaurant-accounts">Restaurant accounts (OrderChaw Desk)</h2>
 <p>If you run a restaurant on <strong>OrderChaw Desk</strong>, you can delete your restaurant account in the same two ways:</p>
 <ul>
@@ -118,17 +128,30 @@
 <p>Deletion is <strong>blocked</strong> while:</p>
 <ul>
 <li>any order for your restaurant is still in progress (finish or cancel it first);</li>
-<li>a payout to your bank account is still processing;</li>
-<li>your restaurant wallet holds <strong>₦1,000 or more</strong> (withdraw it first). A balance under ₦1,000 is forfeited.</li>
+<li>money from orders is still <strong>pending</strong> or <strong>on its way</strong> to your bank account (it must be paid out first);</li>
+<li>a payout to your bank account could not be completed (contact support so we can pay you);</li>
+<li>a rider salary charge is still open (pay or skip it in the wallet first);</li>
+<li>an older wallet balance of <strong>₦1,000 or more</strong> has not been cashed out. An older balance under ₦1,000 is forfeited.</li>
 </ul>
-<p><strong>Deleted:</strong> your restaurant profile, logo and menu photos, menu items, rider partnerships and rider salary schedules, notifications, in-app chats, push notification tokens, your linked bank account details and saved cards, and your login.</p>
-<p><strong>Retained:</strong> past orders, because they are also your customers' records, with your restaurant name removed; your user ID, email address and final wallet balance, for financial reconciliation only, as described above.</p>
+<p><strong>Deleted:</strong> your restaurant profile, logo and menu photos, menu items, rider partnerships and rider salary schedules, notifications, in-app chats, push notification tokens, your linked bank account details and saved cards, and your login. Your payment recipient and subaccount at Paystack are deactivated.</p>
+<p><strong>Retained:</strong> past orders, because they are also your customers' records, with your restaurant name removed; payment records (wallet transactions and payouts); your user ID, email address and final wallet balance, for financial reconciliation only, as described above.</p>
+<h2 id="rider-accounts">Rider accounts (OrderChaw Rider)</h2>
+<p>If you deliver with <strong>OrderChaw Rider</strong>, you can delete your rider account in the app (<strong>Settings</strong>, then <strong>Delete account</strong>, type <strong>DELETE</strong> and confirm) or by email to <a href="mailto:support@orderchaw.com">support@orderchaw.com</a> with the subject <strong>"Delete my rider account"</strong>.</p>
+<p>Deletion is <strong>blocked</strong> while:</p>
+<ul>
+<li>you have a delivery in progress;</li>
+<li>delivery pay is still <strong>pending</strong> or <strong>on its way</strong> to your bank account (it must be paid out first);</li>
+<li>a payout to your bank account could not be completed (contact support so we can pay you);</li>
+<li>an older wallet balance of <strong>₦1,000 or more</strong> has not been cashed out. An older balance under ₦1,000 is forfeited.</li>
+</ul>
+<p><strong>Deleted:</strong> your rider profile, restaurant partnerships, notifications, in-app chats, your linked bank account details and saved cards, and your login. Salary schedules that restaurants set up for you are cancelled, and your payment recipient and subaccount at Paystack are deactivated.</p>
+<p><strong>Retained:</strong> order records, which belong to the restaurants and customers you delivered for; payment records (wallet transactions and payouts); your user ID, email address and final wallet balance, for financial reconciliation only.</p>
 <h2>Payment records</h2>
 <p>Transaction records held by <strong>Paystack</strong>, our payment processor, are subject to Paystack's own retention obligations as a licensed financial institution and to Nigerian financial regulation. These are outside OrderChaw's control and are retained independently of your OrderChaw account.</p>
 <h2>Questions</h2>
 <p>Email <strong><a href="mailto:support@orderchaw.com">support@orderchaw.com</a></strong> and we will help.</p>
 <hr />
-<p><em>Last updated: 18 October 2026</em></p>
+<p><em>Last updated: 8 December 2026</em></p>
 </div></main>
 <footer><div class="wrap">
   &copy; 2026 QuoNord Technology &middot; OrderChaw &middot;
